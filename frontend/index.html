@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Task Manager</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Smart Task Manager</h1>
+
+    <div class="task-form">
+
+      <input type="text" id="username" placeholder="Enter Your Name">
+
+      <input type="text" id="taskTitle" placeholder="Task Title">
+
+      <textarea id="taskDetails" placeholder="Task Details"></textarea>
+
+      <input type="datetime-local" id="taskTime">
+
+      <button onclick="addTask()">Add Task</button>
+
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+    <!-- REMINDER POPUP -->
+
+<div id="reminderPopup" class="popup">
+
+  <div class="popup-content">
+
+    <h1>⏰ TASK REMINDER</h1>
+
+    <h2 id="popupTitle"></h2>
+
+    <p id="popupDetails"></p>
+
+    <button onclick="stopAlarm()">
+      Stop Alarm
+    </button>
+
+  </div>
+
+</div>
+
+<audio id="alarmSound" src="alarm.mp3"></audio>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

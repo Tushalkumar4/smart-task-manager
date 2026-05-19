@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0f2027,
+      #203a43,
+      #2c5364
+    );
+
+  overflow-x: hidden;
+
+  padding: 30px;
+}
+
+.container {
+
+  width: 100%;
+
+  max-width: 750px;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  backdrop-filter: blur(15px);
+
+  border-radius: 25px;
+
+  padding: 35px;
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.4);
+
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+h1 {
+
+  text-align: center;
+
+  color: white;
+
+  margin-bottom: 30px;
+
+  font-size: 42px;
+
+  font-weight: 600;
+
+  text-shadow:
+    0 0 10px #00e5ff;
+}
+
+.task-form {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+input,
+textarea {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.15);
+
+  color: white;
+
+  font-size: 16px;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+
+  color: rgba(255,255,255,0.7);
+}
+
+input:focus,
+textarea:focus {
+
+  background: rgba(255,255,255,0.25);
+
+  transform: scale(1.02);
+}
+
+textarea {
+
+  resize: none;
+
+  height: 120px;
+}
+
+button {
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00c6ff,
+      #0072ff
+    );
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  box-shadow:
+    0 0 15px rgba(0,198,255,0.5);
+}
+
+button:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 25px rgba(0,198,255,0.8);
+}
+
+.task-list {
+
+  margin-top: 35px;
+}
+
+.task-card {
+
+  background: rgba(255,255,255,0.12);
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  padding: 22px;
+
+  border-radius: 18px;
+
+  margin-bottom: 20px;
+
+  color: white;
+
+  position: relative;
+
+  overflow: hidden;
+
+  animation: slideUp 0.5s ease;
+}
+
+.task-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -100%;
+
+  width: 100%;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.15),
+      transparent
+    );
+
+  transition: 0.8s;
+}
+
+.task-card:hover::before {
+
+  left: 100%;
+}
+
+.task-card:hover {
+
+  transform: scale(1.02);
+}
+
+@keyframes slideUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+.task-card h2 {
+
+  color: #00e5ff;
+
+  margin-bottom: 12px;
+
+  font-size: 28px;
+}
+
+.task-card p {
+
+  margin-bottom: 10px;
+
+  line-height: 1.6;
+}
+
+.delete-btn {
+
+  margin-top: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff416c,
+      #ff4b2b
+    );
+
+  box-shadow:
+    0 0 15px rgba(255,75,43,0.4);
+}
+
+.delete-btn:hover {
+
+  box-shadow:
+    0 0 25px rgba(255,75,43,0.8);
+}
+
+.popup {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background: rgba(0,0,0,0.8);
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.popup-content {
+
+  width: 90%;
+
+  max-width: 450px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff512f,
+      #dd2476
+    );
+
+  padding: 40px;
+
+  border-radius: 25px;
+
+  text-align: center;
+
+  color: white;
+
+  animation: popupShow 0.5s ease;
+
+  box-shadow:
+    0 0 40px rgba(255,0,100,0.7);
+}
+
+.popup-content h1 {
+
+  margin-bottom: 20px;
+
+  font-size: 38px;
+}
+
+.popup-content h2 {
+
+  margin-bottom: 15px;
+
+  font-size: 28px;
+}
+
+.popup-content p {
+
+  font-size: 18px;
+
+  margin-bottom: 25px;
+}
+
+.popup-content button {
+
+  background: white;
+
+  color: #ff416c;
+
+  font-weight: 600;
+}
+
+.popup-content button:hover {
+
+  transform: scale(1.05);
+}
+
+@keyframes popupShow {
+
+  from {
+
+    transform: scale(0.5);
+
+    opacity: 0;
+  }
+
+  to {
+
+    transform: scale(1);
+
+    opacity: 1;
+  }
+
+}
+
+.alarm-bg {
+
+  animation: flashBg 1s infinite;
+}
+
+@keyframes flashBg {
+
+  0% {
+
+    background: #0f2027;
+  }
+
+  50% {
+
+    background: crimson;
+  }
+
+  100% {
+
+    background: #0f2027;
+  }
+
+}
